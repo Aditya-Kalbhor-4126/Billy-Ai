@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F8F9FB">
+    <title>Billy AI — Smart Billing Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<section class="auth-screen" id="authScreen" aria-labelledby="authHeading">
+    <div class="auth-panel">
+        <a class="brand auth-brand" href="#" aria-label="Billy AI">
+            <span class="brand-mark">B</span><span class="brand-name">Billy AI</span>
+        </a>
+        <p class="eyebrow">SHOPKEEPER ACCOUNT</p>
+        <h1 id="authHeading">Sign in to your shop</h1>
+        <div class="auth-tabs" role="tablist" aria-label="Account access">
+            <button type="button" class="auth-tab active" id="loginTab" role="tab" aria-selected="true">Sign in</button>
+            <button type="button" class="auth-tab" id="registerTab" role="tab" aria-selected="false">Create account</button>
+        </div>
+        <form id="loginForm" class="auth-form">
+            <label>Email<input name="email" type="email" autocomplete="username" required maxlength="254"></label>
+            <label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
+            <button class="generate-btn" type="submit">Sign in</button>
+        </form>
+        <form id="registerForm" class="auth-form" hidden>
+            <label>Full name<input name="fullName" type="text" autocomplete="name" required maxlength="120"></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+            <label>Password<input name="password" type="password" autocomplete="new-password" required minlength="10" maxlength="128"></label>
+            <label>Shop name<input name="shopName" type="text" autocomplete="organization" required maxlength="160"></label>
+            <label>Shop address<input name="address" type="text" autocomplete="street-address" maxlength="500"></label>
+            <label>Phone number<input name="phoneNumber" type="tel" autocomplete="tel" maxlength="40"></label>
+            <button class="generate-btn" type="submit">Create account</button>
+        </form>
+        <p id="authStatus" class="form-status" role="status" aria-live="polite"></p>
+    </div>
+</section>
+
+<div class="app-shell" id="appShell" hidden>
+    <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="Billy AI dashboard">
+            <span class="brand-mark">B</span><span class="brand-name">Billy AI</span>
+        </a>
+
+        <nav class="nav-menu">
+            <a href="#dashboard" class="nav-item active" aria-current="page" title="Dashboard"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+            <a href="#new-bill" class="nav-item" title="New Bill"><i data-lucide="receipt"></i><span>New Bill</span></a>
+            <a href="#products" id="productsNav" class="nav-item" title="Products"><i data-lucide="package"></i><span>Products</span></a>
+            <a href="#history" id="historyNav" class="nav-item" title="Bill History"><i data-lucide="history"></i><span>Bill History</span></a>
+            <a href="#" class="nav-item" title="Settings"><i data-lucide="settings-2"></i><span>Settings</span></a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="store-avatar">S</div>
+            <div class="store-meta"><strong id="shopNameDisplay">My Store</strong><span id="userNameDisplay">Shopkeeper account</span></div>
+            <button class="icon-button sidebar-more" type="button" aria-label="More options"><i data-lucide="more-horizontal"></i></button>
+        </div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+        <header class="top-bar">
+            <div class="greeting">
+                <p class="eyebrow" id="currentDate">YOUR BUSINESS OVERVIEW</p>
+                <h1 id="greetingHeading">Good evening, Shopkeeper</h1>
+            </div>
+            <div class="top-actions">
+                <label class="search-box" for="dashboardSearch">
+                    <i data-lucide="search"></i>
+                    <input id="dashboardSearch" type="search" placeholder="Search anything..." autocomplete="off">
+                    <kbd>Ctrl K</kbd>
+                </label>
+                <button class="icon-button notification-button" type="button" aria-label="Notifications">
+                    <i data-lucide="bell"></i><span class="notification-dot"></span>
+                </button>
+                <button id="logoutBtn" class="text-button" type="button" title="Sign out">Sign out</button>
+                <button class="profile-button" type="button" aria-label="Shopkeeper profile">
+                    <span class="profile-avatar">SK</span><i data-lucide="chevron-down"></i>
+                </button>
+            </div>
+        </header>
+
+        <section class="stats-grid" aria-label="Business overview">
+            <article class="stat-card">
+                <div class="stat-topline"><span class="stat-title">Today's Sales</span><span class="stat-icon sales-icon"><i data-lucide="wallet"></i></span></div>
+                <div class="stat-value" data-stat="todaySales">₹0.00</div>
+                <p class="stat-hint">Sales today</p>
+            </article>
+            <article class="stat-card">
+                <div class="stat-topline"><span class="stat-title">Total Bills</span><span class="stat-icon bills-icon"><i data-lucide="receipt-text"></i></span></div>
+                <div class="stat-value" data-stat="totalBills">0</div>
+                <p class="stat-hint">Saved invoices</p>
+            </article>
+            <article class="stat-card">
+                <div class="stat-topline"><span class="stat-title">Products</span><span class="stat-icon products-icon"><i data-lucide="package"></i></span></div>
+                <div class="stat-value" data-stat="totalProducts">0</div>
+                <p class="stat-hint">In your catalogue</p>
+            </article>
+            <article class="stat-card">
+                <div class="stat-topline"><span class="stat-title">Pending Payments</span><span class="stat-icon pending-icon"><i data-lucide="clock-3"></i></span></div>
+                <div class="stat-value" data-stat="pendingPayments">₹0.00</div>
+                <p class="stat-hint">Awaiting payment</p>
+            </article>
+        </section>
+
+        <section class="command-section" aria-label="Voice billing">
+            <div class="command-bar">
+                <span class="command-sparkle" aria-hidden="true"><i data-lucide="sparkles"></i></span>
+                <input id="commandInput" class="command-input" type="text"
+                       placeholder='Say or type: "2 kg tomatoes, 3 litres milk"'
+                       autocomplete="off" aria-label="Voice or text billing command">
+                <button type="button" class="mic-button" aria-label="Start voice billing" aria-pressed="false" title="Start voice billing"><i data-lucide="mic"></i></button>
+            </div>
+            <div id="voiceStatus" class="voice-status" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="dashboard-grid">
+            <article class="panel stock-panel">
+                <div class="panel-heading">
+                    <div><h2>Stock levels</h2><p class="panel-subtitle">Monitor your available inventory</p></div>
+                    <button id="manageProductsBtn" class="text-button" type="button">Manage <i data-lucide="arrow-up-right"></i></button>
+                </div>
+
+                <div class="product-list" id="stockProductList"></div>
+            </article>
+
+            <article class="panel bill-panel" id="new-bill">
+                <div class="panel-heading bill-heading">
+                    <div><h2>Current bill</h2><p class="panel-subtitle">Review items before generating</p></div>
+                    <button type="button" id="newBillBtn" class="new-bill-link"><i data-lucide="plus"></i> New bill</button>
+                </div>
+
+                <div class="customer-row">
+                    <label for="customerNameInput">Customer</label>
+                    <input id="customerNameInput" type="text" placeholder="Walk-in customer" autocomplete="off" list="customerOptions">
+                    <datalist id="customerOptions"></datalist>
+                    <button id="manageCustomersBtn" class="text-button" type="button">Manage</button>
+                </div>
+
+                <div class="bill-table-wrap">
+                    <table class="bill-table">
+                        <thead><tr><th>Product</th><th>Qty</th><th>Price</th><th class="amount-cell">Amount</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                    <div id="billEmptyState" class="bill-empty-state" hidden>
+                        <span class="empty-icon"><i data-lucide="shopping-basket"></i></span>
+                        <p>Say or type an item to start billing</p>
+                    </div>
+                </div>
+
+                <div class="bill-summary">
+                    <div class="summary-row"><span>Subtotal</span><span>₹0.00</span></div>
+                    <div class="summary-row"><span>GST (5%)</span><span>₹0.00</span></div>
+                    <div class="summary-total grand-total"><span>Total</span><span>₹0.00</span></div>
+                </div>
+
+                <button id="generateBillBtn" class="generate-btn" type="button">Generate bill <i data-lucide="arrow-right"></i></button>
+            </article>
+        </section>
+
+        <section class="panel transactions-panel">
+            <div class="panel-heading">
+                <div><h2>Recent transactions</h2><p class="panel-subtitle">A quick look at your latest bills</p></div>
+                <button id="viewHistoryBtn" class="text-button" type="button">View history <i data-lucide="arrow-up-right"></i></button>
+            </div>
+            <div class="transactions-table-wrap">
+                <table class="transactions-table">
+                    <thead><tr><th>Invoice</th><th>Customer</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
+                    <tbody id="recentTransactionsBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<dialog class="app-dialog" id="productsDialog" aria-labelledby="productsDialogTitle">
+    <div class="dialog-heading"><div><h2 id="productsDialogTitle">Products</h2><p class="panel-subtitle">Manage catalogue and stock</p></div><button class="icon-button dialog-close" type="button" aria-label="Close">×</button></div>
+    <div id="productManagerList" class="manager-list"></div>
+    <form id="productForm" class="dialog-form">
+        <input id="productIdInput" type="hidden">
+        <label>Product name<input id="productNameInput" required maxlength="160"></label>
+        <div class="form-grid">
+            <label>Price<input id="productPriceInput" type="number" min="0" step="0.01" required></label>
+            <label>Unit<input id="productUnitInput" list="productUnitOptions" required maxlength="32" placeholder="kg, litre, piece">
+                <datalist id="productUnitOptions">
+                    <option value="kg"><option value="500 g"><option value="250 g"><option value="gram">
+                    <option value="litre"><option value="500 ml"><option value="250 ml"><option value="piece">
+                    <option value="packet"><option value="dozen"><option value="box"><option value="bottle">
+                </datalist>
+            </label>
+            <label>Available stock<input id="productStockInput" type="number" min="0" step="0.001" required></label>
+            <label>Low-stock alert<input id="productThresholdInput" type="number" min="0" step="0.001" value="0"></label>
+        </div>
+        <div class="dialog-actions"><button id="cancelProductEdit" class="text-button" type="button">Cancel edit</button><button class="generate-btn" type="submit">Save product</button></div>
+    </form>
+    <p id="productStatus" class="form-status" role="status" aria-live="polite"></p>
+</dialog>
+
+<dialog class="app-dialog" id="customersDialog" aria-labelledby="customersDialogTitle">
+    <div class="dialog-heading"><div><h2 id="customersDialogTitle">Customers</h2><p class="panel-subtitle">Search and manage customer details</p></div><button class="icon-button dialog-close" type="button" aria-label="Close">×</button></div>
+    <label class="dialog-search">Search customers<input id="customerSearchInput" type="search" autocomplete="off"></label>
+    <div id="customerManagerList" class="manager-list"></div>
+    <form id="customerForm" class="dialog-form">
+        <input id="customerIdInput" type="hidden">
+        <label>Customer name<input id="managedCustomerNameInput" required maxlength="160"></label>
+        <label>Phone number<input id="managedCustomerPhoneInput" type="tel" maxlength="40"></label>
+        <div class="dialog-actions"><button id="cancelCustomerEdit" class="text-button" type="button">Cancel edit</button><button class="generate-btn" type="submit">Save customer</button></div>
+    </form>
+    <p id="customerStatus" class="form-status" role="status" aria-live="polite"></p>
+</dialog>
+
+<dialog class="app-dialog history-dialog" id="historyDialog" aria-labelledby="historyDialogTitle">
+    <div class="dialog-heading"><div><h2 id="historyDialogTitle">Bill history</h2><p class="panel-subtitle">Search saved invoices</p></div><button class="icon-button dialog-close" type="button" aria-label="Close">×</button></div>
+    <form id="historyFilterForm" class="history-filters">
+        <label>Invoice or customer<input id="historySearchInput" type="search" autocomplete="off"></label>
+        <label>From<input id="historyFromInput" type="date"></label>
+        <label>To<input id="historyToInput" type="date"></label>
+        <button class="text-button" type="submit">Search</button>
+    </form>
+    <div class="transactions-table-wrap">
+        <table class="transactions-table"><thead><tr><th>Invoice</th><th>Customer</th><th>Amount</th><th>Date</th><th>Status</th><th></th></tr></thead><tbody id="historyRows"></tbody></table>
+    </div>
+    <p id="historyStatus" class="form-status" role="status" aria-live="polite"></p>
+</dialog>
+
+<dialog class="app-dialog" id="billDetailsDialog" aria-labelledby="billDetailsTitle">
+    <div class="dialog-heading"><div><h2 id="billDetailsTitle">Invoice</h2><p id="billDetailsMeta" class="panel-subtitle"></p></div><button class="icon-button dialog-close" type="button" aria-label="Close">×</button></div>
+    <div class="transactions-table-wrap"><table class="transactions-table"><thead><tr><th>Product</th><th>Qty</th><th>Unit price</th><th>Amount</th></tr></thead><tbody id="billDetailsItems"></tbody></table></div>
+    <div id="billDetailsSummary" class="bill-summary"></div>
+</dialog>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="script.js"></script>
+</body>
+</html>
